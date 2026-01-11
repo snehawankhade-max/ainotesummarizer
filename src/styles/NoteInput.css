@@ -1,0 +1,178 @@
+/* Note Input Component Styles */
+
+.note-input-container {
+  border-radius: var(--radius-2xl);
+  padding: 1.5rem;
+  border: 1px solid;
+  transition: all var(--transition-normal);
+}
+
+.note-input-container.dark {
+  background-color: var(--dark-card-bg);
+  border-color: var(--dark-border);
+}
+
+.note-input-container.light {
+  background-color: var(--light-card-bg);
+  border-color: var(--light-border);
+}
+
+.input-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.input-label {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.label-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.char-count {
+  font-size: 0.875rem;
+}
+
+.note-input-container.dark .char-count {
+  color: var(--dark-text-secondary);
+}
+
+.note-input-container.light .char-count {
+  color: var(--light-text-secondary);
+}
+
+.note-textarea {
+  width: 100%;
+  height: 16rem;
+  padding: 1rem;
+  border-radius: var(--radius-xl);
+  border: 2px solid;
+  resize: none;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  transition: all var(--transition-fast);
+}
+
+.note-textarea:focus {
+  outline: none;
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2), inset 0 0 0 1px rgba(59, 130, 246, 0.1);
+  transition: all var(--transition-fast);
+}
+
+.note-textarea.dark {
+  background-color: var(--dark-bg);
+  border-color: var(--dark-border);
+  color: var(--dark-text);
+}
+
+.note-textarea.dark::placeholder {
+  color: #6b7280;
+}
+
+.note-textarea.light {
+  background-color: var(--light-hover);
+  border-color: var(--light-border);
+  color: var(--light-text);
+}
+
+.note-textarea.light::placeholder {
+  color: var(--light-text-secondary);
+}
+
+.input-actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.generate-btn {
+  flex: 1;
+  background: var(--gradient-blue-purple);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-xl);
+  border: none;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.generate-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: left var(--transition-normal);
+}
+
+.generate-btn:hover:not(:disabled) {
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+  transform: translateY(-2px);
+}
+
+.generate-btn:hover:not(:disabled)::before {
+  left: 100%;
+}
+
+.generate-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.generate-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.generate-btn:disabled:hover {
+  transform: none;
+}
+
+.btn-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid white;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Responsive Input */
+@media (max-width: 640px) {
+  .note-input-container {
+    padding: 1rem;
+  }
+
+  .note-textarea {
+    height: 12rem;
+    font-size: 0.875rem;
+  }
+
+  .generate-btn {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.9375rem;
+  }
+}

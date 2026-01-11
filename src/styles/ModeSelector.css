@@ -1,0 +1,153 @@
+/* Mode Selector Component Styles */
+
+.mode-selector {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .mode-selector {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .mode-selector {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.mode-card {
+  padding: 1rem;
+  border-radius: var(--radius-xl);
+  border: 2px solid;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.mode-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left var(--transition-normal);
+}
+
+.mode-card.dark {
+  border-color: var(--dark-border);
+  background-color: var(--dark-card-bg);
+}
+
+.mode-card.dark:hover {
+  border-color: #4b5563;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.mode-card.dark:hover::before {
+  left: 100%;
+}
+
+.mode-card.light {
+  border-color: var(--light-border);
+  background-color: var(--light-card-bg);
+}
+
+.mode-card.light:hover {
+  border-color: #bfdbfe;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.mode-card.light:hover::before {
+  left: 100%;
+}
+
+.mode-card.active {
+  border-color: var(--blue-500) !important;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(168, 85, 247, 0.15)) !important;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+.mode-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0 auto 0.5rem;
+  transition: color var(--transition-fast);
+}
+
+.mode-card.dark .mode-icon {
+  color: var(--dark-text-secondary);
+}
+
+.mode-card.light .mode-icon {
+  color: var(--light-text-secondary);
+}
+
+.mode-icon.active {
+  color: var(--blue-500);
+}
+
+.mode-name {
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+  transition: color var(--transition-fast);
+}
+
+.mode-card.dark .mode-name {
+  color: var(--dark-text);
+}
+
+.mode-card.light .mode-name {
+  color: var(--light-text);
+}
+
+.mode-name.active {
+  color: var(--blue-500);
+}
+
+.mode-desc {
+  font-size: 0.75rem;
+  transition: color var(--transition-fast);
+}
+
+.mode-card.dark .mode-desc {
+  color: var(--dark-text-secondary);
+}
+
+.mode-card.light .mode-desc {
+  color: var(--light-text-secondary);
+}
+
+/* Responsive Mode Cards */
+@media (max-width: 640px) {
+  .mode-card {
+    padding: 0.875rem;
+  }
+
+  .mode-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .mode-name {
+    font-size: 0.8125rem;
+  }
+
+  .mode-desc {
+    font-size: 0.6875rem;
+  }
+}
